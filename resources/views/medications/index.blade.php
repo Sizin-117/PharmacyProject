@@ -24,6 +24,7 @@
         </div>
 
         @include('medications.Modals.createModal')
+        @include('medications.modals.updateMedicationModal')
     </div>
     <script>
         const app = Vue.createApp({
@@ -31,18 +32,19 @@
                 return {
                     medicationList: [],
                     formForCreate: {
-                        nameMedicament: '',
+                        name: '',
                         laboratory: '',
                         stock: null,
                         price: null,
                         description: ''
-                    }
+                    },
+                    updateMedicationForUpdate: []
                 }
             },
             methods: {
                 validateFormForCreate() {
                     if (
-                        !this.formForCreate.nameMedicament ||
+                        !this.formForCreate.name ||
                         !this.formForCreate.laboratory ||
                         !this.formForCreate.stock ||
                         !this.formForCreate.price ||
@@ -60,21 +62,28 @@
                         return;
                     }
 
-                    fetch('{{ route('Medications.Get.CreateMedications') }}', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'accept': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                        },
-                        body: JSON.stringify(this.formForCreate)
-                    })
+                    fetch('{{ route('Medications.Post.CreateMedications') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'accept': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                            },
+                            body: JSON.stringify(this.formForCreate)
+                        })
                         .then((res) => res.json())
                         .then((response) => {
+                            if (!response.success) {
+                                alert('Se produjo algun error')
+                                return;
+                            }
+                            alert(response.message);
+                            this.getMedications();
+                            $('#createMedicationModal').modal('hide');
 
                         })
                         .catch((err) => {
-                            alert('Se produjo un error')
+                            alert('Se produjo un error');
                         })
                 },
 
@@ -82,30 +91,79 @@
                     $('#createMedicationModal').modal('show');
                 },
 
-                updateMedication(item) {
-                    console.log('Actualizar', item);
+                updateMedication() {
+                    fetch(`{{ route('Medications.Update.UpdatedMedications', ['id' => 'id']) }}`
+                            .replace('id', this.updateMedicationForUpdate.id), {
+                                method: 'PUT',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'accept': 'application/json',
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                },
+                                body: JSON.stringify(this.updateMedicationForUpdate)
+                            }
+                        )
+                        .then(res => res.json())
+                        .then(response => {
+                            if (!response.success) {
+                                alert('Se produjo algun error')
+                                return;
+                            }
+
+                            alert(response.message);
+                            this.getMedications();
+                            $('#updateMedicationModal').modal('hide');
+                        })
+                        .catch(error => {
+                            console.error(error);
+                        });
+                },
+
+                openModalForUpdate(item) {
+                    this.updateMedicationForUpdate = item;
+                    $('#updateMedicationModal').modal('show')
                 },
 
                 deleteMedication(id) {
                     if (!confirm('¿Desea eliminar este medicamento?')) return;
 
-                    console.log('Eliminar', id);
+                    fetch(`{{ route('Medications.Delete.DeleteMedications', ['id' => 'id']) }}`
+                            .replace('id', id), {
+                                method: 'DELETE',
+                                headers: {
+                                    'accept': 'application/json',
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                }
+                            }
+                        )
+                        .then(res => res.json())
+                        .then(response => {
+                            if (!response.success) {
+                                alert('Se produjo un error');
+                                return;
+                            }
+
+                            alert(response.message);
+                            this.getMedications();
+                        })
+                        .catch(error => {
+                            console.error(error);
+                        });
                 },
 
                 getMedications() {
                     fetch('{{ route('Medications.Get.GetMedications') }}', {
-                        method: 'GET',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'accept': 'application/json',
-                        }
-                    })
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'accept': 'application/json',
+                            }
+                        })
                         .then((res) => res.json())
                         .then((response) => {
                             this.medicationList = response.medicationList;
                         })
                         .catch((err) => {
-                            console.log(err)
                             alert('Se produjo un error')
                         })
                 }

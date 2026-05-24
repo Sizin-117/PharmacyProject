@@ -20,7 +20,7 @@
                             Nombre
                         </label>
 
-                        <input type="text" class="form-control" placeholder="Ej: Acetaminofén" v-model="formForCreate.nameMedicament">
+                        <input type="text" class="form-control" placeholder="Ej: Acetaminofén" v-model="formForCreate.name">
                     </div>
 
                     <div class="col-md-6 mb-3">

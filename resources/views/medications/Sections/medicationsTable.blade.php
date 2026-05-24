@@ -29,7 +29,7 @@
                 <td>$ @{{ Number(item.price).toLocaleString() }}</td>
 
                 <td class="text-center">
-                    <button class="btn btn-sm btn-outline-primary me-2" @click="updateMedication(item)">
+                    <button class="btn btn-sm btn-outline-primary me-2" @click="openModalForUpdate(item)">
                         Actualizar
                     </button>
 

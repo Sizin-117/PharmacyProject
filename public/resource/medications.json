@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "name": "Acetaminofén",
+        "description": "Medicamento analgésico y antipirético utilizado para aliviar dolor y fiebre.",
+        "laboratory": "MK",
+        "stock": 123,
+        "price": 3499.98
+    },
+    {
+        "id": 2,
+        "name": "Ibuprofeno 400mg",
+        "description": "Antiinflamatorio no esteroideo usado para dolor muscular e inflamación.",
+        "laboratory": "Genfar",
+        "stock": 45,
+        "price": 5800
+    },
+    {
+        "id": 3,
+        "name": "Amoxicilina 500mg",
+        "description": "Antibiótico utilizado para tratar infecciones bacterianas.",
+        "laboratory": "Bayer",
+        "stock": 78,
+        "price": 12400
+    },
+    {
+        "id": 4,
+        "name": "Loratadina 10mg",
+        "description": "Antihistamínico utilizado para aliviar síntomas de alergias.",
+        "laboratory": "La Santé",
+        "stock": 30,
+        "price": 4200
+    },
+    {
+        "id": 5,
+        "name": "Omeprazol 20mg",
+        "description": "Medicamento utilizado para reducir la acidez estomacal y el reflujo.",
+        "laboratory": "Tecnoquímicas",
+        "stock": 95,
+        "price": 7600
+    },
+    {
+        "id": 6,
+        "name": "Diclofenaco",
+        "laboratory": "MK",
+        "stock": 21,
+        "price": 20000,
+        "description": "Antiinflamatorio"
+    },
+    {
+        "id": 7,
+        "name": "Azitromicina",
+        "laboratory": "Sandoz",
+        "stock": 440,
+        "price": 1999.96,
+        "description": "Antibiótico utilizado para infecciones respiratorias"
+    }
+]
